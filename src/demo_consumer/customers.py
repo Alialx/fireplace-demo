@@ -1,10 +1,16 @@
 import httpx
 
 
+def _customer_name(data: dict) -> str:
+    if "full_name" in data:
+        return data["full_name"]
+    return data["display_name"]
+
+
 def greeting(client: httpx.Client, customer_id: str) -> str:
     response = client.get(f"/customers/{customer_id}")
     response.raise_for_status()
-    return f"Hello, {response.json()['full_name']}!"
+    return f"Hello, {_customer_name(response.json())}!"
 
 
 def is_known(client: httpx.Client, customer_id: str) -> bool:
